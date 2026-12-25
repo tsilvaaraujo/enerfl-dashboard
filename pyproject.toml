@@ -1,0 +1,25 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "enerfl-dashboard"
+version = "0.1.0"
+description = "Panel dashboard for exploring and comparing EnerFL federated-learning energy profiles"
+requires-python = ">=3.10"
+dependencies = [
+    "panel>=1.4",
+    "hvplot>=0.10",
+    "holoviews>=1.18",
+    "pandas>=2.0",
+    "enerfl @ git+https://github.com/tsilvaaraujo/enerfl.git",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/enerfl_dashboard"]
+
+[tool.hatch.metadata]
+allow-direct-references = true
