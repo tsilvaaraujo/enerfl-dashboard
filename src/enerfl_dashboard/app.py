@@ -68,6 +68,7 @@ def overview_bar(totals: pd.DataFrame, model: str) -> hv.Bars:
         shared_axes=False,
         ylim=(0, ymax * 1.15),
         nonselection_alpha=0.3,
+        toolbar="above",
     )
 
 
@@ -98,7 +99,12 @@ def detail_chart(shares: pd.DataFrame, model: str, algorithm: str) -> hv.Bars:
         ylabel="",
         title=f"Phase breakdown - {algorithm} ({model})",
         hover_cols=["pct"],
-    ).opts(line_color=None, shared_axes=False, xlim=(0, xmax * 1.1))
+    ).opts(
+        line_color=None,
+        shared_axes=False,
+        xlim=(0, xmax * 1.1),
+        toolbar="above",
+    )
 
 
 def build_app(root: str) -> pn.Column:
@@ -158,7 +164,8 @@ def build_app(root: str) -> pn.Column:
         pn.pane.Markdown("# EnerFL - Client stage times"),
         pn.Row(model_select),
         pn.panel(view),
-        max_width=1200,
+        sizing_mode="stretch_width",
+        margin=(5, 20),
     )
 
 
