@@ -22,7 +22,16 @@ pip install panel hvplot holoviews pandas
 
 ## Run
 
-Point `ENERFL_RESULTS` at a directory that contains `metrics_*.csv` runs (searched recursively) and serve the app:
+Point `ENERFL_RESULTS` at a directory that contains `metrics_*.csv` runs (searched recursively) and serve the app.
+
+PowerShell:
+
+```powershell
+$env:ENERFL_RESULTS = "C:\path\to\results"
+panel serve src\enerfl_dashboard\app.py --show
+```
+
+bash:
 
 ```bash
 ENERFL_RESULTS=/path/to/results panel serve src/enerfl_dashboard/app.py --show
